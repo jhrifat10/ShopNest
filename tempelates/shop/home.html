@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | E-Shop{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    {% if user.is_authenticated %}
+        <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
+    {% else %}
+        <h1>Welcome to E-Shop</h1>
+        <p class="lead">Sign in or create an account to get started.</p>
+        <a class="btn btn-primary me-2" href="{% url 'shop:login' %}">Log in</a>
+        <a class="btn btn-outline-primary" href="{% url 'shop:register' %}">Register</a>
+    {% endif %}
+</div>
+{% endblock %}

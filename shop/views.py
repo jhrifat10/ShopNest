@@ -1,31 +1,76 @@
-from django.shortcuts import redirect, render,get_object_or_404
-from django.contrib.auth import login, authenticate, logout
+from django.conf import settings
+from django.contrib.auth import login, logout
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib import messages
-from .forms import ratingform, registrationform
-from models import product, category, rating, cart,cartItem, order ,orderItem
-# Create your views here.
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_POST
+from allauth.socialaccount.models import SocialApp
+
+from .forms import RegistrationForm
+
+
+def _google_login_enabled():
+    return SocialApp.objects.filter(
+        provider='google',
+        sites__id=settings.SITE_ID,
+    ).exists()
+
+
+def _get_redirect_url(request):
+    next_url = request.POST.get('next') or request.GET.get('next')
+    if next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return next_url
+    return reverse('shop:home')
+
+
+def home_view(request):
+    return render(request, 'shop/home.html')
+
 
 def login_view(request):
-    if request.method == 'POST':
-        username = request.POST.get('username')
-        password = request.POST.get('password')
-        user = authenticate(request, username=username, password=password)
-        if user is not None:
-            login(request, user)
-            return redirect('')
-        else:
-            messages.error(request, 'Invalid username or password.')
-            
-    return render(request, '')        
-    
-def register_view(request):
-    if request.method == 'POST':
-        form = registrationform(request.POST)
-        if form.is_valid():
-            user = form.save()
-            login(request, user)
-            messages.success(request, 'Registration successful.')
+    form = AuthenticationForm(
+        request,
+        data=request.POST if request.method == 'POST' else None,
+    )
+    if request.method == 'POST' and form.is_valid():
+        login(request, form.get_user())
+        return redirect(_get_redirect_url(request))
 
+    return render(
+        request,
+        'shop/login.html',
+        {
+            'form': form,
+            'google_provider_enabled': _google_login_enabled(),
+        },
+    )
+
+
+def register_view(request):
+    form = RegistrationForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        user = form.save()
+        login(request, user, backend=settings.AUTHENTICATION_BACKENDS[0])
+        messages.success(request, 'Registration successful.')
+        return redirect(_get_redirect_url(request))
+
+    return render(
+        request,
+        'shop/register.html',
+        {
+            'form': form,
+            'google_provider_enabled': _google_login_enabled(),
+        },
+    )
+
+
+@require_POST
 def logout_view(request):
     logout(request)
-    return redirect('')    
+    return redirect('shop:login')

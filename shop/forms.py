@@ -1,21 +1,39 @@
-form django import forms
-form dango.contrib.auth.models import User
-form django.core.exceptions import usercreationform
-form .moedels import rating,order 
+from django import forms
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
 
-class ratingform(usercreationform):
-    email = forms.emailfield(required=True)
-    first_name = forms.charfield(max_length=30, required=True)
-    last_name = forms.charfield(max_length=30, required=True,)
+from .models import order
 
-    class meta:
+
+class RegistrationForm(UserCreationForm):
+    email = forms.EmailField(required=True)
+    first_name = forms.CharField(max_length=30, required=True)
+    last_name = forms.CharField(max_length=30, required=True)
+
+    class Meta(UserCreationForm.Meta):
         model = User
-        fields = ('username', 'email', 'first_name', 'last_name', 'password1', 'password2')
+        fields = (
+            'username',
+            'email',
+            'first_name',
+            'last_name',
+            'password1',
+            'password2',
+        )
 
-class checkoutform(forms.ModelForm):
-    class meta:
+
+class CheckoutForm(forms.ModelForm):
+    class Meta:
         model = order
-        fields = ['first_name', 'last_name', 'email', 'address', 'city', 'state', 'zip_code', 'country']
+        fields = (
+            'first_name',
+            'last_name',
+            'email',
+            'address',
+            'postal_code',
+            'city',
+            'note',
+        )
         widgets = {
             'note': forms.Textarea(attrs={'rows': 3}),
         }
