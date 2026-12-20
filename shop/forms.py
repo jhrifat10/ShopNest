@@ -1,8 +1,9 @@
+
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
-from .models import order
+from .models import order, rating
 
 
 class RegistrationForm(UserCreationForm):
@@ -36,4 +37,27 @@ class CheckoutForm(forms.ModelForm):
         )
         widgets = {
             'note': forms.Textarea(attrs={'rows': 3}),
+        }
+
+
+class RatingForm(forms.ModelForm):
+    class Meta:
+        model = rating
+        fields = ('rating', 'comment')
+        widgets = {
+            'rating': forms.Select(
+                choices=[
+                    (1, '1 Star'),
+                    (2, '2 Stars'),
+                    (3, '3 Stars'),
+                    (4, '4 Stars'),
+                    (5, '5 Stars'),
+                ],
+                attrs={'class': 'form-control'}
+            ),
+            'comment': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 3,
+                'placeholder': 'Write your review...',
+            }),
         }

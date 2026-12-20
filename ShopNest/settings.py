@@ -69,6 +69,7 @@ MIDDLEWARE = [
 ]
 
 AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
     'allauth.account.auth_backends.AuthenticationBackend',
 ]
 
@@ -132,6 +133,19 @@ USE_I18N = True
 
 USE_TZ = True
 
+
+SSLCOMMERZ_STORE_ID = 'shopn6b27d940e13ab'
+SSLCOMMERZ_STORE_PASSWORD = 'GYRT8gQu6KSY'   
+SSLCOMMERZ_API_URL = 'https://sandbox.sslcommerz.com/gwprocess/v4/api.php'
+SSLCOMMERZ_VALIDATION_URL = 'https://sandbox.sslcommerz.com/validator/api/validationserverAPI.php'
+
+#email settings
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'jhrifat10@gmail.com'
+EMAIL_HOST_PASSWORD = 'fjarnrqdrqccnduv'
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
