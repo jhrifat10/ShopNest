@@ -24,7 +24,7 @@ from .models import (
 )
 
 from .forms import CheckoutForm, RegistrationForm, RatingForm
-from .utils import generate_sslcommerz_payment
+from .utils import generate_sslcommerz_payment, send_confirmation_email
 from django.views.decorators.csrf import csrf_exempt
 
 def _google_login_enabled():
@@ -265,4 +265,23 @@ def payment_success(request):
         if product.stock < 0:
             product.stock = 0
         product.save()
-        
+
+    send_order_confirmation_email(order)
+    messages.success(request,"payment successfull")
+
+@csrf_exempt
+@login_required
+def payment_fail(request, order_id):
+    Order = get_object_or_404(Order,id=order_id,user=request.user)
+    order.status ='canceled'
+    order.save()
+    return redirect('')
+
+@csrf_exempt
+@login_required
+def payment_cancel(request, order_id):
+    Order = get_object_or_404(Order,id=order_id,user=request.user)
+    order.status ='canceled'
+    order.save()
+    return redirect('')
+@login_required
