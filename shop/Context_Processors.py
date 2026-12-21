@@ -1,0 +1,19 @@
+from .models import cart
+
+
+def cart_items_count(request):
+    if request.user.is_authenticated:
+        try:
+            user_cart = cart.objects.get(user=request.user)
+            return {
+                'cart_items_count': user_cart.get_total_items()
+            }
+        except cart.DoesNotExist:
+            return {
+                'cart_items_count': 0
+            }
+
+    return {
+        'cart_items_count': 0
+    } 
+    
