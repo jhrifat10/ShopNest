@@ -284,4 +284,7 @@ def payment_cancel(request, order_id):
     order.status ='canceled'
     order.save()
     return redirect('')
-@login_required
+
+@login_required 
+def payment_
+
