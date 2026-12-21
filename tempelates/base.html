@@ -3,15 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}E-Commerce Store{% endblock %}</title>
+
+    <title>{% block title %}ShopNest | Online Shopping Store{% endblock %}</title>
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     {% load static %}
     {% block extra_css %}{% endblock %}
+
     <style>
         :root {
             --primary-color: #6a11cb;
@@ -22,7 +28,7 @@
             --text-light: #6c757d;
             --bg-light: #f8f9fa;
             --border-radius: 10px;
-            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --box-shadow: 0 5px 15px rgba(0,0,0,0.08);
         }
 
         body {
@@ -37,10 +43,9 @@
             flex: 1;
         }
 
-        /* Navbar styling */
         .navbar {
             padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
 
         .navbar-brand {
@@ -49,16 +54,17 @@
             color: var(--primary-color);
         }
 
+        .navbar-brand:hover {
+            color: var(--primary-dark);
+        }
+
         .nav-link {
             font-weight: 500;
             padding: 0.5rem 1rem;
             transition: all 0.3s ease;
         }
 
-        .nav-link:hover {
-            color: var(--primary-color);
-        }
-
+        .nav-link:hover,
         .nav-item.active .nav-link {
             color: var(--primary-color);
         }
@@ -73,7 +79,6 @@
             color: white;
         }
 
-        /* Search box styling */
         .search-box {
             position: relative;
         }
@@ -100,9 +105,9 @@
 
         .search-btn:hover {
             background-color: var(--primary-dark);
+            color: white;
         }
 
-        /* Cart button styling */
         .cart-btn {
             position: relative;
             padding: 0.5rem 1rem;
@@ -122,7 +127,6 @@
             background-color: var(--primary-color);
         }
 
-        /* Product card styling */
         .product-card {
             border: none;
             border-radius: var(--border-radius);
@@ -133,15 +137,13 @@
 
         .product-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
         }
 
-        /* Rating stars */
         .rating {
             color: #ffc107;
         }
 
-        /* Buttons */
         .btn-primary {
             background-color: var(--primary-color);
             border-color: var(--primary-color);
@@ -162,12 +164,11 @@
             border-color: var(--primary-color);
         }
 
-        /* Footer styling */
         footer {
             background-color: var(--bg-light);
             padding: 3rem 0 1.5rem;
             margin-top: 5rem;
-            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.03);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
         }
 
         footer h5 {
@@ -199,115 +200,340 @@
             transform: translateY(-3px);
         }
 
-        /* Alert messages */
         .alert {
             border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            border: none;
+        }
+
+        @media (max-width: 991px) {
+            .search-box {
+                margin: 1rem 0;
+            }
+
+            .navbar-nav .btn {
+                margin: 0.3rem 0 !important;
+            }
         }
     </style>
 </head>
+
 <body>
+
+    <!-- Navbar -->
     <header>
         <nav class="navbar navbar-expand-lg navbar-light bg-white">
             <div class="container">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+
+                <!-- Brand -->
+                <a class="navbar-brand" href="{% url 'shop:home' %}">
+                    <i class="fas fa-shopping-bag me-2"></i>ShopNest
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav"
+                        aria-controls="navbarNav"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
                     <span class="navbar-toggler-icon"></span>
                 </button>
+
                 <div class="collapse navbar-collapse" id="navbarNav">
+
+                    <!-- Main Navigation -->
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        {% url 'shop:home' as home_url %}
-                        {% if home_url %}
-                            <li class="nav-item {% if request.path == home_url %}active{% endif %}">
-                                <a class="nav-link" href="{{ home_url }}">Home</a>
-                            </li>
-                        {% endif %}
-                        {% url 'shop:product_list' as product_list_url %}
-                        {% if product_list_url %}
-                            <li class="nav-item {% if '/products/' in request.path %}active{% endif %}">
-                                <a class="nav-link" href="{{ product_list_url }}">Products</a>
-                            </li>
-                        {% endif %}
+
+                        <li class="nav-item {% if request.path == '/' %}active{% endif %}">
+                            <a class="nav-link" href="{% url 'shop:home' %}">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item {% if '/products/' in request.path %}active{% endif %}">
+                            <a class="nav-link" href="{% url 'shop:products_list' %}">
+                                Products
+                            </a>
+                        </li>
+
                     </ul>
 
-                    {% if product_list_url %}
-                        <form class="d-flex search-box me-3" action="{{ product_list_url }}" method="get">
-                            <input class="form-control search-input me-2" type="search" name="search"
-                                placeholder="Search products..." aria-label="Search">
-                            <button class="btn search-btn" type="submit">
-                                <i class="fas fa-search"></i>
-                            </button>
-                        </form>
-                    {% endif %}
+                    <!-- Search -->
+                    <form class="d-flex search-box me-3"
+                          action="{% url 'shop:products_list' %}"
+                          method="get">
 
+                        <input class="form-control search-input me-2"
+                               type="search"
+                               name="search"
+                               placeholder="Search products..."
+                               aria-label="Search">
+
+                        <button class="btn search-btn" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+
+                    <!-- User Navigation -->
                     <ul class="navbar-nav">
-                        {% url 'shop:cart_detail' as cart_url %}
-                        {% if cart_url %}
-                            <li class="nav-item me-2">
-                                <a class="nav-link cart-btn" href="{{ cart_url }}">
-                                    <i class="fas fa-shopping-cart"></i> Cart
-                                    {% if cart_items_count %}
-                                        <span class="badge rounded-pill cart-badge">{{ cart_items_count }}</span>
-                                    {% endif %}
+
+                        <!-- Cart -->
+                        <li class="nav-item me-2">
+                            <a class="nav-link cart-btn"
+                               href="{% url 'shop:cart_details' %}">
+
+                                <i class="fas fa-shopping-cart"></i>
+                                Cart
+
+                                {% if cart_items_count %}
+                                    <span class="badge rounded-pill cart-badge">
+                                        {{ cart_items_count }}
+                                    </span>
+                                {% endif %}
+
+                            </a>
+                        </li>
+
+                        {% if user.is_authenticated %}
+
+                            <!-- Authenticated User -->
+                            <li class="nav-item dropdown">
+
+                                <a class="nav-link dropdown-toggle"
+                                   href="#"
+                                   id="navbarDropdown"
+                                   role="button"
+                                   data-bs-toggle="dropdown"
+                                   aria-expanded="false">
+
+                                    <i class="fas fa-user-circle me-1"></i>
+                                    {{ user.username }}
+
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm"
+                                    aria-labelledby="navbarDropdown">
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="{% url 'shop:profile' %}">
+
+                                            <i class="fas fa-user me-2"></i>
+                                            My Profile
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="{% url 'shop:logout' %}">
+
+                                            <i class="fas fa-sign-out-alt me-2"></i>
+                                            Logout
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </li>
+
+                        {% else %}
+
+                            <!-- Guest User -->
+                            <li class="nav-item">
+                                <a class="nav-link btn btn-outline-primary ms-2 px-3"
+                                   href="{% url 'shop:login' %}">
+
+                                    <i class="fas fa-sign-in-alt me-1"></i>
+                                    Login
                                 </a>
                             </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link btn btn-primary ms-2 px-3 text-white"
+                                   href="{% url 'shop:register' %}">
+
+                                    <i class="fas fa-user-plus me-1"></i>
+                                    Register
+                                </a>
+                            </li>
+
                         {% endif %}
-                        {% if user.is_authenticated %}
-                            <li class="nav-item">
-                                <form method="post" action="{% url 'shop:logout' %}">
-                                    {% csrf_token %}
-                                    <button class="nav-link btn btn-link" type="submit">Log out</button>
-                                </form>
-                            </li>
-                        {% else %}
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'shop:login' %}">Log in</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{% url 'shop:register' %}">Register</a>
-                            </li>
-                        {% endif %}
+
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
 
+    <!-- Main Content -->
     <main class="container my-4">
+
+        <!-- Django Messages -->
         {% if messages %}
-            {% for message in messages %}
-                <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">
-                    {{ message }}
-                </div>
-            {% endfor %}
+
+            <div class="messages mb-4">
+
+                {% for message in messages %}
+
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                         role="alert">
+
+                        {% if message.tags == 'success' %}
+                            <i class="fas fa-check-circle me-2"></i>
+
+                        {% elif message.tags == 'info' %}
+                            <i class="fas fa-info-circle me-2"></i>
+
+                        {% elif message.tags == 'warning' %}
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+
+                        {% elif message.tags == 'error' %}
+                            <i class="fas fa-times-circle me-2"></i>
+                        {% endif %}
+
+                        {{ message }}
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"
+                                aria-label="Close">
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
         {% endif %}
+
+        <!-- Page Content -->
         {% block content %}{% endblock %}
+
     </main>
 
+    <!-- Footer -->
     <footer>
+
         <div class="container">
+
             <div class="row">
+
+                <!-- About -->
                 <div class="col-md-4 mb-4 mb-md-0">
-                    <h5>About Us</h5>
-                    <p>We provide high-quality products at affordable prices. Our mission is to make online shopping easy, secure, and enjoyable.</p>
-                </div>
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <h5>Contact</h5>
+
+                    <h5>About ShopNest</h5>
+
                     <p>
-                        <i class="fas fa-envelope me-2 text-primary"></i> contact@eshop.com<br>
-                        <i class="fas fa-phone me-2 text-primary"></i> +880 1234-567890<br>
-                        <i class="fas fa-map-marker-alt me-2 text-primary"></i> 123 E-Commerce St, Digital City
+                        ShopNest is your online clothing shopping destination.
+                        We provide quality products at affordable prices.
+                        Our mission is to make online shopping easy, secure,
+                        and enjoyable.
                     </p>
+
                 </div>
+
+                <!-- Contact -->
+                <div class="col-md-4 mb-4 mb-md-0">
+
+                    <h5>Contact</h5>
+
+                    <p>
+                        <i class="fas fa-envelope me-2 text-primary"></i>
+                        contact@shopnest.com<br>
+
+                        <i class="fas fa-phone me-2 text-primary"></i>
+                        +880 1234-567890<br>
+
+                        <i class="fas fa-map-marker-alt me-2 text-primary"></i>
+                        Bangladesh
+                    </p>
+
+                </div>
+
+                <!-- Social Media -->
                 <div class="col-md-4">
+
                     <h5>Stay Connected</h5>
+
                     <div class="social-icons mb-3">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
+
+                        <a href="#" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+
                     </div>
+
+                    <p>
+                        Stay connected with ShopNest for updates on new arrivals
+                        and special offers.
+                    </p>
+
                 </div>
+
             </div>
+
+            <hr>
+
+            <!-- Copyright -->
+            <div class="row mt-3">
+
+                <div class="col-md-6 mb-2 mb-md-0">
+
+                    <p class="mb-0">
+                        &copy; {% now "Y" %} ShopNest. All rights reserved.
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 text-md-end">
+
+                    <p class="mb-0">
+
+                        <a href="#" class="text-decoration-none me-3 text-muted">
+                            Privacy Policy
+                        </a>
+
+                        <a href="#" class="text-decoration-none me-3 text-muted">
+                            Terms of Service
+                        </a>
+
+                        <a href="#" class="text-decoration-none text-muted">
+                            FAQ
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
+
     </footer>
+
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+
 </body>
 </html>

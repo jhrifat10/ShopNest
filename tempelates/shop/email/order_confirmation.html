@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+</head>
+<body style="margin:0; padding:20px; background-color:#f4f4f4; font-family:Arial,sans-serif; color:#333;">
+
+    <div style="max-width:650px; margin:0 auto; background:#ffffff; border-radius:10px; overflow:hidden;">
+
+        <div style="background:#6a11cb; color:#ffffff; padding:30px; text-align:center;">
+            <h1 style="margin:0;">ShopNest</h1>
+            <p style="margin:10px 0 0;">Order Confirmation</p>
+        </div>
+
+        <div style="padding:30px;">
+            <h2 style="color:#28a745;">Thank you for your order!</h2>
+
+            <p>Hello {{ order.first_name }},</p>
+
+            <p>Your payment was successful and your order has been confirmed.</p>
+
+            <div style="background:#f8f9fa; padding:15px; border-radius:6px; margin:20px 0;">
+                <p><strong>Order Number:</strong> #{{ order.id }}</p>
+                <p><strong>Order Date:</strong> {{ order.created|date:"F d, Y" }}</p>
+                <p><strong>Payment Status:</strong> Paid</p>
+                <p><strong>Order Status:</strong> {{ order.get_status_display }}</p>
+                <p><strong>Transaction ID:</strong> {{ order.transaction_id|default:"N/A" }}</p>
+            </div>
+
+            <h3 style="border-bottom:2px solid #eeeeee; padding-bottom:10px;">Order Items</h3>
+
+            <table style="width:100%; border-collapse:collapse; margin-bottom:20px;">
+                <thead>
+                    <tr style="background:#f8f9fa;">
+                        <th style="padding:12px; text-align:left; border-bottom:1px solid #ddd;">Product</th>
+                        <th style="padding:12px; text-align:center; border-bottom:1px solid #ddd;">Qty</th>
+                        <th style="padding:12px; text-align:right; border-bottom:1px solid #ddd;">Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in order.items.all %}
+                    <tr>
+                        <td style="padding:12px; border-bottom:1px solid #eee;">
+                            {{ item.product.name }}
+                        </td>
+                        <td style="padding:12px; text-align:center; border-bottom:1px solid #eee;">
+                            {{ item.quantity }}
+                        </td>
+                        <td style="padding:12px; text-align:right; border-bottom:1px solid #eee;">
+                            ৳{{ item.get_cost|floatformat:2 }}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" style="padding:12px; text-align:center;">
+                            No order items found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="2" style="padding:15px 12px; text-align:right;">
+                            <strong>Grand Total:</strong>
+                        </td>
+                        <td style="padding:15px 12px; text-align:right; color:#6a11cb;">
+                            <strong>৳{{ order.get_total_cost|floatformat:2 }}</strong>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <h3 style="border-bottom:2px solid #eeeeee; padding-bottom:10px;">Shipping Information</h3>
+
+            <p>
+                <strong>{{ order.first_name }} {{ order.last_name }}</strong><br>
+                {{ order.address }}<br>
+                {{ order.city }}, {{ order.postal_code }}<br>
+                Phone: {{ order.phone }}<br>
+                Email: {{ order.email }}
+            </p>
+
+            {% if order.note %}
+            <div style="background:#f8f9fa; padding:15px; border-radius:6px; margin-top:20px;">
+                <strong>Order Note:</strong>
+                <p style="margin-bottom:0;">{{ order.note }}</p>
+            </div>
+            {% endif %}
+
+            <p style="margin-top:30px;">
+                Thank you for shopping with ShopNest. We appreciate your trust!
+            </p>
+        </div>
+
+        <div style="background:#f8f9fa; padding:20px; text-align:center; color:#777; font-size:13px;">
+            <p style="margin:0;">© ShopNest. All rights reserved.</p>
+            <p style="margin:8px 0 0;">This is an automated order confirmation email.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>

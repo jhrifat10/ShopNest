@@ -1,19 +1,22 @@
-from .models import cart
+
+from django.db.models import Sum
+
+from .models import cart as Cart
 
 
 def cart_items_count(request):
-    if request.user.is_authenticated:
-        try:
-            user_cart = cart.objects.get(user=request.user)
-            return {
-                'cart_items_count': user_cart.get_total_items()
-            }
-        except cart.DoesNotExist:
-            return {
-                'cart_items_count': 0
-            }
+
+    if not request.user.is_authenticated:
+        return {
+            'cart_items_count': 0
+        }
+
+    total_items = Cart.objects.filter(
+        user=request.user
+    ).aggregate(
+        total=Sum('items__quantity')
+    )['total'] or 0
 
     return {
-        'cart_items_count': 0
-    } 
-    
+        'cart_items_count': total_items
+    }

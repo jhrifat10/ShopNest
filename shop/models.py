@@ -8,8 +8,6 @@ class category(models.Model):
     name = models.CharField(max_length=100)
     slug = models.SlugField(unique=True)
     description = models.TextField(blank=True)
-    
-    
 
     class Meta:
         verbose_name = 'category'
@@ -123,6 +121,7 @@ class order(models.Model):
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
     email = models.EmailField()
+    phone = models.CharField(max_length=20, blank=True, default='')
     address = models.CharField(max_length=250)
     postal_code = models.CharField(max_length=20)
     city = models.CharField(max_length=100)
@@ -137,6 +136,11 @@ class order(models.Model):
         max_length=200,
         blank=True,
         null=True
+    )
+    validation_id = models.CharField(
+        max_length=200,
+        blank=True,
+        default=''
     )
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
