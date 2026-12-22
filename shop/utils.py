@@ -104,3 +104,5 @@ def send_confirmation_email(order):
 
     email.attach_alternative(message, 'text/html')
     email.send()
+
+
